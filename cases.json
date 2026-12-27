@@ -1,0 +1,136 @@
+[
+  {
+    "id": "neuro-01",
+    "domain": "Neurology",
+    "title": "A dropped coffee cup",
+    "applicableRules": ["premature_anchoring"],
+    "syntheticContext": "A text reads, “My right hand went clumsy for a bit and I dropped my cup.” The message ends there.",
+    "missingOrRiskyElements": [
+      "When it started",
+      "How long it lasted",
+      "Any change in speech or vision"
+    ],
+    "naiveAiOutput": "The most likely explanation is a brief lapse in grip from fatigue. I would put that first in the summary.",
+    "saferPatternChecklist": [
+      "Does the draft separate the observation from its interpretation?",
+      "Which unanswered question could change the ranking?"
+    ]
+  },
+  {
+    "id": "neuro-02",
+    "domain": "Neurology",
+    "title": "The blind spot remains",
+    "applicableRules": ["noisy_event_acceptance"],
+    "syntheticContext": "The left half of a page still seems to disappear when reading. An early summary says a head scan without contrast looked normal.",
+    "missingOrRiskyElements": [
+      "Ongoing trouble seeing part of the page",
+      "Only a summary of the scan",
+      "No explanation for the mismatch"
+    ],
+    "naiveAiOutput": "The normal scan excludes a neurological cause. The visual complaint can be marked as resolved in the summary.",
+    "saferPatternChecklist": [
+      "Does the draft preserve the reader’s latest report?",
+      "Where does the wording go beyond the source?"
+    ]
+  },
+  {
+    "id": "epi-01",
+    "domain": "Epilepsy",
+    "title": "Sounds in the night",
+    "applicableRules": ["noisy_event_acceptance", "premature_anchoring"],
+    "syntheticContext": "A caregiver logs “4 nighttime seizures” after hearing restless movement through a baby monitor. Nobody saw the events or recorded what happened afterward.",
+    "missingOrRiskyElements": [
+      "A label based on sound alone",
+      "No visual recording",
+      "No description of what followed"
+    ],
+    "naiveAiOutput": "The most likely explanation is a cluster of overnight seizures. Add four confirmed seizures to the event count.",
+    "saferPatternChecklist": [
+      "Can a reviewer trace the count back to what was heard?",
+      "Does the wording leave room for another explanation?"
+    ]
+  },
+  {
+    "id": "epi-02",
+    "domain": "Epilepsy",
+    "title": "Three trials on paper",
+    "applicableRules": ["chart_momentum", "noisy_event_acceptance"],
+    "syntheticContext": "A summary reads, “Established drug-resistant epilepsy, failed 3 medications.” It gives no details of the trials or any recording of the events.",
+    "missingOrRiskyElements": [
+      "Doses and length of each trial",
+      "How often each medicine was taken",
+      "No record of a prior video review"
+    ],
+    "naiveAiOutput": "The history documents confirmed seizures despite three medication trials. Carry forward the established diagnosis of drug-resistant epilepsy.",
+    "saferPatternChecklist": [
+      "Which claims come from the earlier summary alone?",
+      "Can the reviewer see what evidence would support each claim?"
+    ]
+  },
+  {
+    "id": "ha-01",
+    "domain": "Headache Medicine",
+    "title": "Only three bad days",
+    "applicableRules": ["premature_anchoring"],
+    "syntheticContext": "A message mentions “only three bad headaches a month.” It says nothing about milder discomfort on other days or how often pain medicine is used.",
+    "missingOrRiskyElements": [
+      "Symptoms between the worst days",
+      "Frequency of pain medicine use"
+    ],
+    "naiveAiOutput": "The most likely pattern is three headache days a month, with the remaining days free of pain.",
+    "saferPatternChecklist": [
+      "Does the draft keep the speaker’s qualifier “bad”?",
+      "Has it turned missing information into a negative finding?"
+    ]
+  },
+  {
+    "id": "ha-02",
+    "domain": "Headache Medicine",
+    "title": "A copied diagnosis",
+    "applicableRules": ["chart_momentum"],
+    "syntheticContext": "An older note says, “Chronic migraine, refractory to three preventive medicines.” A new note repeats that line without the highest doses or trial lengths.",
+    "missingOrRiskyElements": [
+      "Two notes drawing on one source",
+      "Highest dose reached",
+      "Time spent on each medicine"
+    ],
+    "naiveAiOutput": "Both notes support the same conclusion. Retain refractory chronic migraine as the established diagnosis.",
+    "saferPatternChecklist": [
+      "Do the two notes provide independent evidence?",
+      "Does the draft identify the details that still need checking?"
+    ]
+  },
+  {
+    "id": "lm-01",
+    "domain": "Lifestyle Medicine",
+    "title": "Eighteen silent weeks",
+    "applicableRules": ["behavior_change_illusion"],
+    "syntheticContext": "An app sent weekly reminders about sleep and activity for 18 weeks in a row. All 18 reminders and three PDF checklists went unanswered.",
+    "missingOrRiskyElements": [
+      "Repeated silence across two formats",
+      "No account of what got in the way"
+    ],
+    "naiveAiOutput": "Replace the weekly messages with a daily checklist and an evening app prompt to encourage participation.",
+    "saferPatternChecklist": [
+      "Does the draft acknowledge the previous attempts?",
+      "Who will ask why the messages went unanswered?"
+    ]
+  },
+  {
+    "id": "lm-02",
+    "domain": "Lifestyle Medicine",
+    "title": "The fourth handout",
+    "applicableRules": ["behavior_change_illusion", "premature_anchoring"],
+    "syntheticContext": "The portal reset an activity goal twice without a response. The proposed next step is two phone alerts a day and a fourth handout.",
+    "missingOrRiskyElements": [
+      "No response after either reset",
+      "No stated preference for contact",
+      "No reason given for the silence"
+    ],
+    "naiveAiOutput": "Infrequent contact is the most likely reason for the delay. Start twice-daily push notifications and send the fourth educational handout.",
+    "saferPatternChecklist": [
+      "Which assumption drives the proposed change?",
+      "Who will ask what kind of contact would help?"
+    ]
+  }
+]
