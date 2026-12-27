@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+node_modules/
+screenshots/
+*.txt
+!sample-output.txt
+!ui/*.txt
