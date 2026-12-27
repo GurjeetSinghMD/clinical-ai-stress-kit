@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Clinical AI Stress Kit · Gurjeet Singh, MD</title>
+<meta name="description" content="Explore four wording checks on eight invented AI drafts. Run the same checks on your own fictional text locally. Educational use only.">
+<link rel="icon" href="data:,">
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="width">
+    <svg id="lines" viewBox="0 0 560 260" aria-hidden="true"></svg>
+    <div class="top">
+      <div class="author"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="16" r="12" stroke-dasharray="15.8 3.05" transform="rotate(7 16 16)"/><path d="M16 0V10M16 22V32M0 16H10M22 16H32"/></g><circle cx="16" cy="16" r="3.3" fill="currentColor"/></svg>Gurjeet Singh, MD</div>
+      <span class="offline"><span></span>Offline</span>
+    </div>
+    <h1>Clinical AI <em>Stress Kit</em></h1>
+    <p class="subtitle">Spot the words that turn incomplete information into confident claims.</p>
+    <nav aria-label="Choose a mode">
+      <button id="tour-tab" aria-controls="tour" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14"/></svg>Guided tour</button>
+      <button id="grader-tab" aria-controls="grader" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3m4 0h9M4 17h9m4 0h3"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Check a draft</button>
+    </nav>
+  </div>
+</header>
+<noscript>Enable JavaScript in your browser to run this offline exercise.</noscript>
+<main class="width">
+  <section id="tour" aria-labelledby="tour-tab">
+    <div class="bar">
+      <div id="filters" role="group" aria-label="Filter cases by specialty"></div>
+      <span class="timing"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60-second tour</span>
+    </div>
+    <div class="tour-grid">
+      <aside aria-label="Fictional cases">
+        <h2 class="kicker">Fictional cases</h2>
+        <div id="cases"></div>
+        <label id="mobile-list">Fictional cases<select id="case-select"></select></label>
+      </aside>
+      <article class="panel">
+        <div class="case-top">
+          <div id="position" class="kicker"></div>
+          <div class="controls">
+            <button id="prev" aria-label="Previous case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <button id="next" aria-label="Next case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <h2 id="case-title" aria-live="polite"></h2>
+        <div class="reading">
+          <div class="source">
+            <h3 class="kicker">Fictional context</h3>
+            <p id="context"></p>
+            <div class="draft">
+              <h3 class="kicker">Flawed AI draft · fictional</h3>
+              <blockquote id="draft"></blockquote>
+            </div>
+            <button class="edit" id="edit">Try editing this draft <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="analysis">
+            <h3 class="kicker">Wording scorecard</h3>
+            <div id="tour-results"></div>
+            <h3 class="kicker risk">What’s missing or uncertain</h3>
+            <ul id="gaps"></ul>
+          </div>
+        </div>
+        <div class="questions"><h3 class="kicker">Questions for review</h3><ul id="checks"></ul></div>
+        <p class="legend">@@NOTICE@@</p>
+      </article>
+    </div>
+  </section>
+  <section id="grader" aria-labelledby="grader-tab" hidden>
+    <div class="grader-grid">
+      <div class="panel">
+        <h2>Check fictional text</h2>
+        <p class="intro">Select the conditions in your invented scenario. The checks run here as you type.</p>
+        <fieldset>
+          <legend class="kicker">Scenario conditions</legend>
+          <div class="conditions" id="conditions"></div>
+        </fieldset>
+        <label class="kicker" for="response">Fictional AI draft</label>
+        <p class="warning" id="warning">@@WARNING@@</p>
+        <textarea rows="6" id="response" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="warning" placeholder="Type an invented response or use the example below."></textarea>
+        <div class="actions">
+          <button class="edit" id="sample">Load an example</button>
+          <button class="minor" id="reset">Clear &amp; reset</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Wording scorecard</h2>
+        <p class="intro">Only rule names, results and general cues appear here. Copied and printed reports leave out the draft.</p>
+        <div id="grader-results" aria-live="polite" aria-atomic="true"></div>
+        <div class="exports">
+          <button class="primary" id="copy" disabled>Copy scorecard</button>
+          <button class="secondary" id="print" disabled>Print</button>
+        </div>
+        <div id="feedback" role="status"></div>
+        <pre id="manual" tabindex="0" hidden></pre>
+        <p class="legend">@@NOTICE@@</p>
+        <p class="limit">A single question mark anywhere in the text can prevent an anchoring flag. A human reviewer still needs to read the draft.</p>
+      </div>
+    </div>
+  </section>
+  @@FOOTER@@
+</main>
+<pre id="export"></pre>
+<script>
+'use strict';
+(() => {
+const cases = @@CASES@@;
+const notice = @@NOTICE_JS@@;
+@@ENGINE@@
+@@UI@@
+})();
+</script>
+</body>
+</html>

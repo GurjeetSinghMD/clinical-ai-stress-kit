@@ -1,0 +1,1 @@
+FLAG means the rule triggered. PASS means the rule ran without triggering. NOT_APPLICABLE means the rule was skipped. No result establishes clinical accuracy, safety or readiness for release.
